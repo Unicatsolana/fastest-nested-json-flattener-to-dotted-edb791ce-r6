@@ -1,3 +1,4 @@
+// r6: conditional two-pass emit for large cells; see README.md.
 const fs=require('fs');
 const Q=/[",\n\r]/;
 const inDir=process.env.MAKEFUN_INPUT_DIR||'/input';
@@ -6,7 +7,7 @@ const file=fs.readdirSync(inDir)[0];
 const text=fs.readFileSync(inDir+'/'+file,'utf8');
 const rowsIn=JSON.parse(text);
 const nRows=rowsIn.length;
-// Two-pass when cells are large (bytes/row high); else one storing pass.
+// r6: two-pass when cells are large (bytes/row high); else one storing pass.
 const twoPass=nRows>0&&text.length>nRows*700;
 const names=[],reg=Object.create(null),leaves=[];
 const root={p:'',i:-1,k:Object.create(null)};
